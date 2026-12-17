@@ -48,6 +48,17 @@ class Player {
       }
       return false;
     }
+
+    bool enoughTurns(const int& amount) {
+
+      /* --------------------------------------------
+          Checks if you have enough turns to do smth
+         -------------------------------------------- */
+      
+      if (turns >= amount) return true;
+      else printf("You dont have enough turns to complete this action!\n");
+      return false;
+    }
     
   public:
     int health {100}; // If this goes to 0 you die.
@@ -67,10 +78,7 @@ class Player {
     }
 
     void talk() {
-      if (turns < 1) {
-        printf("You dont have enough turns to do this action!\n");
-        return;
-      }
+      if (!enoughTurns(1)) return;
       int saying {randomNumberRange(0, 2)};
       printf("%s", sayings[saying].c_str());
       turns --;
@@ -78,7 +86,8 @@ class Player {
     }
 
     void work() {    
-      if (turns >= 3 && health > 25 && time == 0) {
+      if (!enoughTurns(3)) return;
+      if (health > 25 && time == 0) {
         printf("Working!\n");
         std::this_thread::sleep_for(std::chrono::seconds(1));
         turns -= 3;
@@ -87,7 +96,6 @@ class Player {
         printf("Earned $50 but lost 25 HP!\n");
       }
       else if (time != 0) printf("Can't work! It's not morning!\n");
-      else if (turns < 3) printf("Not enough turns to work!\n");
       else if (health < 25) printf("Can't work! health 25 or less!\n");
     }
 
@@ -137,10 +145,9 @@ class Player {
     void give(const std::string& target) {
       if (time != 1) {
         printf("You can't give now! You can only give at nighttime! No turns consumed.\n");
+        return;
       }
-      else if (turns < 1) {
-        printf("You can't give now! You have no turns left! Advance or sleep to continue!\n");
-      }
+      if (!enoughTurns(1)) return;
       int targetIndex {-1};
       for (int i = 0; i < inventory.size(); i ++) {
         // Search for the item
@@ -158,6 +165,7 @@ class Player {
     void shop() {
       // TODO: Build a propper shop.
       std::shared_ptr<Gift> gift {std::make_shared<Gift>("gift", 50)};
+      if (!enoughTurns(1)) return;
       if (!itemInInv("gift") && money >= 50) {
         money -= 50;
         inventory.emplace_back(gift);
@@ -168,6 +176,8 @@ class Player {
     }
 
     void eat() {
+      if (!enoughTurns(1)) return;
+      
       if (health < 100) {
         health += 20;
         romance += 5;
