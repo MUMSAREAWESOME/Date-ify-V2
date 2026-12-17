@@ -155,6 +155,7 @@ class Player {
       }
       if (targetIndex == -1) {
         printf("You dont have %s! No turns consumed.\n", target.c_str());
+        return;
       }
       romance += inventory[targetIndex]->romanceIncrease; // Add the romance.
       inventory.erase(inventory.begin() + targetIndex); // Remove the specific index.
