@@ -52,6 +52,7 @@ inline int check(Player& player, std::string& choice) {
     else if (choice[0] == 'e' && choice[1] == 'a') player.eat();
     else if (choice[0] == 'h' && choice[1] == 'e') player.help();
     else if (choice[0] == 't' && choice[1] == 'a') player.talk();
+    else if (choice[0] == 's' && choice[1] == 'h') player.shop();
     else printf("Not a valid comand.\n");
     
     return 0;
